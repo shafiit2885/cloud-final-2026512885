@@ -1,0 +1,4 @@
+{"bindings":[
+{"type":"httpTrigger","direction":"in","name":"req","authLevel":"anonymous","methods":["get","post"]},
+{"type":"signalRConnectionInfo","direction":"in","name":"info","hubName":"telemetry","connectionStringSetting":"AzureSignalRConnectionString"},
+{"type":"http","direction":"out","name":"$return"}]}

@@ -1,0 +1,7 @@
+{"definition":{"$schema":"https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#","contentVersion":"1.0.0.0",
+"parameters":{"$connections":{"type":"Object","defaultValue":{}}},
+"triggers":{"manual":{"type":"Request","kind":"Http","inputs":{"schema":{"type":"array"}}}},
+"actions":{"For_each":{"type":"Foreach","foreach":"@triggerBody()","runAfter":{},"actions":{"Send_email":{"type":"ApiConnection","runAfter":{},"inputs":{
+"host":{"connection":{"name":"@parameters('$connections')['office365']['connectionId']"}},"method":"post","path":"/v2/Mail",
+"body":{"To":"<your-email>","Subject":"[S01] Greenhouse ALERT: @{items('For_each')?['data']?['body']?['temperature']} C, @{items('For_each')?['data']?['body']?['humidity']} %",
+"Body":"<p>Temperature is outside 15 to 32 C.</p>"}}}}}}}}

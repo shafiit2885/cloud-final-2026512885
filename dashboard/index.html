@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gimhae tomato greenhouse</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;background:#f3f7f1;color:#17301f}
+#now{padding:24px;border-radius:12px;color:#fff;background:#666}
+#vpd{font-size:4rem;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:4px;text-align:left;border-bottom:1px solid #cdd}
+</style>
+<h1>Tomato greenhouse, Gimhae</h1>
+<div id="now"><div id="vpd">--</div><div id="st">Waiting for data</div><div id="th"></div></div>
+<h2>VPD range, last 20 readings</h2><p id="range">--</p>
+<h2>VPD history</h2>
+<label>From <input type="datetime-local" id="from"></label> <label>To <input type="datetime-local" id="to"></label>
+<button id="go">Show chart</button> <span id="msg"></span><canvas id="chart"></canvas>
+<h2>Recent readings</h2><table><thead><tr><th>Time<th>°C<th>% RH<th>VPD<th>Status</tr></thead><tbody id="rows"></tbody></table>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script></html>

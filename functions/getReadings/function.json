@@ -1,0 +1,4 @@
+{"bindings":[
+{"type":"httpTrigger","direction":"in","name":"req","authLevel":"anonymous","methods":["get"]},
+{"type":"cosmosDB","direction":"in","name":"docs","databaseName":"%COSMOS_DB%","containerName":"%COSMOS_CONTAINER%","connection":"CosmosConnection","sqlQuery":"SELECT TOP 50 * FROM c WHERE c.deviceId='s01-2026512885' ORDER BY c.timestamp DESC"},
+{"type":"http","direction":"out","name":"$return"}]}
