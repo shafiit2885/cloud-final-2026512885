@@ -1,5 +1,5 @@
 # SenseCloud S01: Tomato greenhouse
-Shafi Abdur Raj (샤피 압두르 라즈), 2026512885. Customer: a farm co-op in Gimhae.
+Name: Shafi Abdur Raj, ID: 2026512885. Customer: a farm co-op in Gimhae.
 
 ## Architecture
 ```mermaid
@@ -40,3 +40,6 @@ TODO: three problems you actually met.
 
 ## Demo video
 TODO
+
+workwi link: https://wokwi.com/projects/483415853936483329
+clude link: cloud-final-2026512885-production-73808038.up.railway.app
