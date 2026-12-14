@@ -1,0 +1,6 @@
+local.settings.json
+node_modules/
+secrets.h
+.env
+__pycache__/
+.python_packages/
