@@ -6,6 +6,8 @@ from psycopg.rows import dict_row
 from fastapi import FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+import sqlite3
+from datetime import timezone
 
 from urllib.parse import urlparse
 _u = os.environ.get("DATABASE_URL", "")
@@ -14,9 +16,18 @@ DEVICE_ID = "s01-2026512885"
 clients, last_seen, silent_sent = set(), time.time(), False
 
 def query(sql, args=()):
-    with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as c:
-        cur = c.execute(sql, args)
-        return cur.fetchall() if cur.description else []
+    sql = (sql.replace("%s", "?").replace("::numeric", "").replace("::float", "")
+           .replace("serial PRIMARY KEY", "integer PRIMARY KEY")
+           .replace("timestamptz DEFAULT now()", "text DEFAULT (strftime('%Y-%m-%dT%H:%M:%f+00:00','now'))"))
+    args = [a.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000+00:00") if isinstance(a, datetime) else a for a in args]
+    con = sqlite3.connect("/data/readings.db" if os.path.isdir("/data") else "readings.db")
+    con.row_factory = sqlite3.Row
+    with con:
+        rows = [dict(r) for r in con.execute(sql, args).fetchall()]
+    con.close()
+    for r in rows:
+        if "ts" in r: r["ts"] = datetime.fromisoformat(r["ts"])
+    return rows
 
 def out(r):
     r["timestamp"] = r.pop("ts").isoformat()
