@@ -41,5 +41,3 @@ TODO: three problems you actually met.
 ## Demo video
 TODO
 
-workwi link: https://wokwi.com/projects/483415853936483329
-clude link: cloud-final-2026512885-production-73808038.up.railway.app
