@@ -7,6 +7,9 @@ from fastapi import FastAPI, Header, HTTPException, WebSocket, WebSocketDisconne
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from urllib.parse import urlparse
+_u = os.environ.get("DATABASE_URL", "")
+print("DBCHECK length:", len(_u), "prefix ok:", _u.startswith("postgresql://"), "host:", urlparse(_u).hostname, flush=True)
 DEVICE_ID = "s01-2026512885"
 clients, last_seen, silent_sent = set(), time.time(), False
 
