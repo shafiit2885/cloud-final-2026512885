@@ -1,17 +1,11 @@
-import asyncio, math, os, time
+import asyncio, math, os, sqlite3, time
 from contextlib import asynccontextmanager
-from datetime import datetime
-import httpx, psycopg
-from psycopg.rows import dict_row
+from datetime import datetime, timezone
+import httpx
 from fastapi import FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-import sqlite3
-from datetime import timezone
 
-from urllib.parse import urlparse
-_u = os.environ.get("DATABASE_URL", "")
-print("DBCHECK length:", len(_u), "prefix ok:", _u.startswith("postgresql://"), "host:", urlparse(_u).hostname, flush=True)
 DEVICE_ID = "s01-2026512885"
 clients, last_seen, silent_sent = set(), time.time(), False
 
