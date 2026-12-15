@@ -68,4 +68,4 @@ Values are set in Railway **Variables** and are not in the repository: `DEVICE_K
 3. **502 "Application failed to respond" on the Railway domain.** I read the Deploy Logs to find the cause, then made the app start even when the `static` folder is missing. **Result:** after uploading the new `app.py` and redeploying, the dashboard opens and shows readings.
 
 ## 7. Demo video
-https://drive.google.com/file/d/1H9-ZIu_273JAibY59_KD1i9Qt0e3KVPx/view?usp=drive_link
+https://drive.google.com/file/d/1zr-kKL4APAhOQbz-M3qBq5wyGLcY0Hi2/view?usp=sharing
