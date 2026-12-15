@@ -106,4 +106,10 @@ async def live(ws: WebSocket):
     except WebSocketDisconnect:
         clients.discard(ws)
 
-app.mount("/", StaticFiles(directory="static", html=True))
+from fastapi.responses import PlainTextResponse
+if os.path.isdir("static"):
+    app.mount("/", StaticFiles(directory="static", html=True))
+else:
+    @app.get("/")
+    def missing():
+        return PlainTextResponse("Server is running, but the static folder is missing from the repo.")
